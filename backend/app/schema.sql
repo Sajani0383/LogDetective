@@ -37,3 +37,16 @@ CREATE TABLE IF NOT EXISTS incidents (
     root_cause   TEXT NOT NULL,
     description  TEXT
 );
+-- Indexes: speed up the searches the agent's tools will run
+
+CREATE INDEX IF NOT EXISTS idx_logs_service_ts
+    ON logs (service, ts);
+
+CREATE INDEX IF NOT EXISTS idx_logs_ts
+    ON logs (ts);
+
+CREATE INDEX IF NOT EXISTS idx_metrics_service_metric_ts
+    ON metrics (service, metric, ts);
+
+CREATE INDEX IF NOT EXISTS idx_deployments_ts
+    ON deployments (ts);
